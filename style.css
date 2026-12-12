@@ -1,0 +1,604 @@
+/* =========================================
+   1. CSS Variables & Reset
+   ========================================= */
+:root {
+  --green-dark: #14532d;
+  --green-primary: #16a34a;
+  --green-light: #dcfce7;
+  --cream: #fffbeb;
+  --surface: #ffffff;
+  --mango: #f59e0b;
+  --text-dark: #1c1917;
+  --text-muted: #57534e;
+  --border: #e7e5e4;
+  --radius: 16px;
+  --shadow: 0 8px 24px rgba(20, 83, 45, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--cream);
+  color: var(--text-dark);
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* =========================================
+   2. Top Bar & Navigation
+   ========================================= */
+.top-bar {
+  background-color: var(--green-dark);
+  color: #ecfdf5;
+  text-align: center;
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 8px 12px;
+  letter-spacing: 0.4px;
+}
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+.nav-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 74px;
+}
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.leaf-icon {
+  font-size: 1.8rem;
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.logo-text strong {
+  font-size: 1.45rem;
+  font-weight: 900;
+  color: var(--green-dark);
+  letter-spacing: 1px;
+}
+
+.logo-text small {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--green-primary);
+  letter-spacing: 1.8px;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 28px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--text-dark);
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: var(--green-primary);
+}
+
+.btn-order {
+  background-color: var(--green-primary);
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 10px 20px;
+  border-radius: 999px;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-order:hover {
+  background-color: var(--green-dark);
+  transform: translateY(-1px);
+}
+
+/* =========================================
+   3. Hero Section
+   ========================================= */
+.hero {
+  background: linear-gradient(135deg, #f0fdf4 0%, #fef3c7 100%);
+  padding: 72px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.hero-grid {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 44px;
+  flex-wrap: wrap;
+}
+
+.hero-content {
+  flex: 1 1 500px;
+}
+
+.pill-tag {
+  display: inline-block;
+  background-color: var(--green-light);
+  color: var(--green-dark);
+  font-weight: 700;
+  font-size: 0.82rem;
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 16px;
+}
+
+.hero h1 {
+  font-size: 3.35rem;
+  line-height: 1.1;
+  color: var(--green-dark);
+  margin-bottom: 18px;
+}
+
+.hero h1 span {
+  color: var(--green-primary);
+}
+
+.hero p {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  max-width: 520px;
+  margin-bottom: 28px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  background-color: var(--green-dark);
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 700;
+  padding: 13px 26px;
+  border-radius: 10px;
+  transition: background-color 0.2s ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--green-primary);
+}
+
+.btn-outline {
+  background-color: var(--surface);
+  color: var(--green-dark);
+  border: 2px solid var(--green-dark);
+  text-decoration: none;
+  font-weight: 700;
+  padding: 11px 24px;
+  border-radius: 10px;
+  transition: background-color 0.2s ease;
+}
+
+.btn-outline:hover {
+  background-color: var(--green-light);
+}
+
+/* Hero Featured Scoop Card */
+.hero-visual {
+  flex: 0 0 auto;
+  margin: 0 auto;
+}
+
+.scoop-showcase {
+  background-color: var(--surface);
+  border: 2px solid #fde68a;
+  border-radius: 24px;
+  padding: 28px 32px;
+  text-align: center;
+  width: 290px;
+  box-shadow: var(--shadow);
+}
+
+.badge-since {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  color: var(--green-dark);
+  background-color: var(--green-light);
+  padding: 4px 10px;
+  border-radius: 999px;
+  display: inline-block;
+  margin-bottom: 18px;
+}
+
+.scoop-circle {
+  width: 130px;
+  height: 130px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #fde047, #f59e0b);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12px 24px rgba(245, 158, 11, 0.3);
+}
+
+.scoop-emoji {
+  font-size: 4rem;
+}
+
+.scoop-showcase h3 {
+  font-size: 1.35rem;
+  color: var(--green-dark);
+  margin-bottom: 6px;
+}
+
+.scoop-showcase p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 0;
+}
+
+/* =========================================
+   4. 3 Ingredients Section
+   ========================================= */
+.ingredients-strip {
+  padding: 64px 0;
+  background-color: var(--surface);
+}
+
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.section-header.center {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.sub-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+  color: var(--green-primary);
+  margin-bottom: 6px;
+}
+
+.sub-label.light {
+  color: #86efac;
+}
+
+.section-header h2 {
+  font-size: 2.1rem;
+  color: var(--green-dark);
+}
+
+.season-note {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.ingredients-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+.ingredient-card {
+  background-color: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px 24px;
+  text-align: center;
+}
+
+.icon-circle {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background-color: var(--green-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+}
+
+.ingredient-card h3 {
+  font-size: 1.25rem;
+  color: var(--green-dark);
+  margin-bottom: 8px;
+}
+
+.ingredient-card p {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+/* =========================================
+   5. Signature Flavours Grid
+   ========================================= */
+.section {
+  padding: 68px 0;
+}
+
+.flavours-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 24px;
+}
+
+.flavour-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  position: relative;
+  transition: transform 0.2s ease;
+}
+
+.flavour-card:hover {
+  transform: translateY(-5px);
+}
+
+.tag {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: var(--surface);
+  color: var(--green-dark);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.flavour-thumb {
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4.2rem;
+}
+
+.mango-bg { background: linear-gradient(135deg, #fef3c7, #fde68a); }
+.sitaphal-bg { background: linear-gradient(135deg, #dcfce7, #bbf7d0); }
+.coconut-bg { background: linear-gradient(135deg, #f1f5f9, #e2e8f0); }
+.strawberry-bg { background: linear-gradient(135deg, #ffe4e6, #fecdd3); }
+.anjeer-bg { background: linear-gradient(135deg, #ffedd5, #fed7aa); }
+.choco-bg { background: linear-gradient(135deg, #e7e5e4, #d6d3d1); }
+
+.flavour-info {
+  padding: 20px;
+}
+
+.flavour-info h3 {
+  font-size: 1.2rem;
+  color: var(--green-dark);
+  margin-bottom: 6px;
+}
+
+.flavour-info p {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.flavour-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.price {
+  font-weight: 800;
+  color: var(--green-dark);
+  font-size: 1rem;
+}
+
+.category {
+  font-size: 0.8rem;
+  font-weight: 600;
+  background-color: var(--green-light);
+  color: var(--green-dark);
+  padding: 3px 10px;
+  border-radius: 6px;
+}
+
+/* =========================================
+   6. Legacy / Story Section
+   ========================================= */
+.legacy-section {
+  background: linear-gradient(135deg, var(--green-dark) 0%, #166534 100%);
+  color: #ffffff;
+  padding: 72px 0;
+}
+
+.legacy-card {
+  max-width: 780px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.legacy-card h2 {
+  font-size: 2.25rem;
+  line-height: 1.2;
+  margin-bottom: 18px;
+}
+
+.legacy-card p {
+  font-size: 1.05rem;
+  color: #dcfce7;
+  margin-bottom: 14px;
+}
+
+.legacy-stats {
+  display: flex;
+  justify-content: center;
+  gap: 48px;
+  margin-top: 36px;
+  flex-wrap: wrap;
+}
+
+.legacy-stats strong {
+  display: block;
+  font-size: 2.2rem;
+  color: #fde047;
+  line-height: 1.1;
+}
+
+.legacy-stats span {
+  font-size: 0.9rem;
+  color: #bbf7d0;
+}
+
+/* =========================================
+   7. Cities Grid & Footer
+   ========================================= */
+.cities-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.city-box {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--green-primary);
+  border-radius: var(--radius);
+  padding: 22px;
+  text-align: center;
+}
+
+.city-box h3 {
+  color: var(--green-dark);
+  margin-bottom: 6px;
+}
+
+.city-box p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.footer {
+  background-color: #052e16;
+  color: #d1fae5;
+  padding-top: 48px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 32px;
+  padding-bottom: 36px;
+}
+
+.footer-logo strong {
+  color: #ffffff;
+}
+
+.footer-logo small {
+  color: #86efac;
+}
+
+.footer-desc {
+  margin-top: 12px;
+  font-size: 0.9rem;
+  color: #a7f3d0;
+}
+
+.footer h4 {
+  color: #ffffff;
+  margin-bottom: 12px;
+}
+
+.footer-links {
+  list-style: none;
+}
+
+.footer-links li + li {
+  margin-top: 8px;
+}
+
+.footer-links a {
+  color: #a7f3d0;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.footer-links a:hover {
+  color: #fde047;
+}
+
+.footer-contact {
+  font-size: 0.9rem;
+  color: #a7f3d0;
+  margin-bottom: 6px;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  text-align: center;
+  padding: 18px 0;
+  font-size: 0.85rem;
+  color: #6ee7b7;
+}
+
+/* =========================================
+   8. Mobile Responsive Adjustments
+   ========================================= */
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+  }
+
+  .hero h1 {
+    font-size: 2.5rem;
+  }
+}
